@@ -269,6 +269,8 @@ namespace ILRepacking
             if (field.InitialValue != null && field.InitialValue.Length > 0)
                 nf.InitialValue = field.InitialValue;
 
+            nf.RVACount = field.RVACount;
+
             if (field.HasLayoutInfo)
                 nf.Offset = field.Offset;
 
