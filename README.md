@@ -53,6 +53,7 @@ Syntax: ILRepack.exe [options] /out:<path> <path_to_primary> [<other_assemblies>
  - /wildcards           allows (and resolves) file wildcards (e.g. `*`.dll) in input assemblies
  - /parallel            use as many CPUs as possible to merge the assemblies
  - /pause               pause execution once completed (good for debugging)
+ - /highentropyva       adds HighEntropyVA support to output module header
  - /repackdrop:AttributeClass allows dropping specific members during merging (#215)
  - /verbose             shows more logs
  - /out:<path>          target assembly path, symbol/config/doc files will be written here as well

@@ -128,6 +128,14 @@ namespace ILRepack.Tests
         }
 
         [Test]
+        public void WithModifierHighEntropyVA__Parse__HighEntropyVAIsSet()
+        {
+            commandLine.Setup(cmd => cmd.Modifier("highentropyva")).Returns(true);
+            Parse();
+            Assert.IsTrue(options.HighEntropyVA);
+        }
+
+        [Test]
         public void WithOptionInternalize__Parse__ExcludeFileIsSet()
         {
             commandLine.Setup(cmd => cmd.HasOption("internalize")).Returns(true);

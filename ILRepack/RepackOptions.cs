@@ -78,6 +78,7 @@ namespace ILRepacking
         public bool NoRepackRes { get; set; }
         public bool KeepOtherVersionReferences { get; set; }
         public bool LineIndexation { get; set; }
+        public bool HighEntropyVA { get; set; }
 
         /// <summary>
         /// If Internalize is set to true, any which match these 
@@ -228,6 +229,7 @@ namespace ILRepacking
             // private cmdline-Options:
             LogVerbose = cmd.Modifier("verbose");
             LineIndexation = cmd.Modifier("index");
+            HighEntropyVA = cmd.Modifier("highentropyva");
 
             if (cmd.HasOption("repackdrop"))
             {
@@ -297,6 +299,7 @@ namespace ILRepacking
             commandLine.Append($"/out:{OutputFile} ");
             commandLine.Append(!string.IsNullOrEmpty(KeyFile) ? $"/keyfile:{KeyFile} " : string.Empty);
             commandLine.Append(Internalize ? "/internalize" : string.Empty);
+            commandLine.Append(HighEntropyVA ? "/highentropyva " : string.Empty);
             commandLine.AppendLine(assembliesArgument);
             commandLine.Append("-----------------------------------------------");
 

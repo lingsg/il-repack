@@ -309,6 +309,7 @@ namespace ILRepacking
             }
             // set the main module attributes
             TargetAssemblyMainModule.Attributes = PrimaryAssemblyMainModule.Attributes;
+            ApplyModuleHeaderOptions();
             TargetAssemblyMainModule.Win32ResourceDirectory = MergeWin32Resources(PrimaryAssemblyMainModule.Win32ResourceDirectory);
 
             if (Options.Version != null)
@@ -386,6 +387,31 @@ namespace ILRepacking
             {
                 return new SourceServerDataRepackStep(Options.OutputFile, MergedAssemblyFiles);
             }
+        }
+
+        private void ApplyModuleHeaderOptions()
+        {
+            if (!Options.HighEntropyVA)
+                return;
+
+            var characteristicsProperty = typeof(ModuleDefinition).GetProperty("Characteristics");
+            if (characteristicsProperty == null || !characteristicsProperty.CanRead || !characteristicsProperty.CanWrite)
+                throw new NotSupportedException("Current Mono.Cecil build does not support '/highentropyva'.");
+
+            object currentValue = characteristicsProperty.GetValue(TargetAssemblyMainModule, null);
+            Type enumType = characteristicsProperty.PropertyType;
+            object highEntropyFlag;
+            try
+            {
+                highEntropyFlag = Enum.Parse(enumType, "HighEntropyVA");
+            }
+            catch (ArgumentException)
+            {
+                throw new NotSupportedException("Current Mono.Cecil build does not support '/highentropyva'.");
+            }
+
+            var mergedValue = Enum.ToObject(enumType, Convert.ToInt64(currentValue) | Convert.ToInt64(highEntropyFlag));
+            characteristicsProperty.SetValue(TargetAssemblyMainModule, mergedValue, null);
         }
 
         private void ResolveSearchDirectories()

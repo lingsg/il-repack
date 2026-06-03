@@ -85,6 +85,7 @@ namespace ILRepacking
             Console.WriteLine(@" - /parallel          use as many CPUs as possible to merge the assemblies");
             Console.WriteLine(@" - /pause             pause execution once completed (good for debugging)");
             Console.WriteLine(@" - /index             stores file:line debug information as type/method attributes (requires PDB)");
+            Console.WriteLine(@" - /highentropyva     adds HighEntropyVA support to output module header");
             Console.WriteLine(@" - /verbose           shows more logs");
             Console.WriteLine(@" - /out:<path>        target assembly path, symbol/config/doc files will be written here as well");
             Console.WriteLine(@" - <path_to_primary>  primary assembly, gives the name, version to the merged one");
